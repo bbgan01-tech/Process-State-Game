@@ -450,7 +450,7 @@
 
     <header>
         <h1>🎮 เกมกระดานวิเคราะห์สถานะโปรเซส (Process State Board Game)</h1>
-        <p>ให้นักเรียนวิเคราะห์สถานการณ์ของการ์ดโจทย์ แล้วลากตัวโปรเซสพร้อมโลโก้ไปวางในกล่องสถานะให้ถูกต้องภายในเวลา 10 นาที</p>
+        <p>ให้นักเรียนวิเคราะห์สถานการณ์ของการ์ดโจทย์ แล้วลากตัวโปรเซสพร้อมโลโก้ไปวางในกล่องสถานะให้ถูกต้องภายในเวลา 5 นาที</p>
     </header>
 
     <div class="game-status-bar">
@@ -755,7 +755,7 @@
                 modal.style.display = "flex";
                 if (reason === "timeout") {
                     modalTitle.textContent = "⏰ หมดเวลาประมวลผล!";
-                    modalBody.innerHTML = `คุณใช้เวลาเกิน 10 นาทีที่ระบบปฏิบัติการจัดสรรไว้ จึงปรับแพ้ (Timeout Lose)<br>คะแนนที่ทำได้: <b>${score}</b> คะแนน`;
+                    modalBody.innerHTML = `คุณใช้เวลาเกิน 5 นาทีที่ระบบปฏิบัติการจัดสรรไว้ จึงปรับแพ้ (Timeout Lose)<br>คะแนนที่ทำได้: <b>${score}</b> คะแนน`;
                 } else if (lives <= 0) {
                     modalTitle.textContent = "💥 Game Over!";
                     modalBody.innerHTML = `พลังชีวิตหมดลงแล้ว!<br>คุณทำคะแนนวิเคราะห์ได้ <b>${score}</b> คะแนน จากทั้งหมด ${currentRound - 1} ข้อ`;
