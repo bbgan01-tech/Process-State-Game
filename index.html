@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="th">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>เกมกระดานวิเคราะห์สถานะโปรเซส (Process State Board Game) - V3</title>
+    <title>เกมกระดานวิเคราะห์สถานะโปรเซส (Process State Board Game) - V4</title>
     <style>
         * {
             box-sizing: border-box;
@@ -57,7 +56,7 @@
             border-radius: 20px;
             font-size: 20px;
             font-weight: bold;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             display: flex;
             align-items: center;
             gap: 8px;
@@ -70,20 +69,15 @@
         }
 
         @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-
-            100% {
-                transform: scale(1.05);
-            }
+            0% { transform: scale(1); }
+            100% { transform: scale(1.05); }
         }
 
         .scoreboard {
             background: white;
             padding: 15px 30px;
             border-radius: 12px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
             display: flex;
             gap: 40px;
             font-size: 16px;
@@ -137,7 +131,7 @@
             border-radius: 16px;
             padding: 20px;
             text-align: center;
-            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.05);
             position: relative;
             transform: scale(0) rotate(-15deg);
             opacity: 0;
@@ -152,32 +146,14 @@
         }
 
         @keyframes cardPopIn {
-            0% {
-                transform: scale(0.3) rotate(-25deg);
-                opacity: 0;
-            }
-
-            70% {
-                transform: scale(1.08) rotate(3deg);
-                opacity: 0.9;
-            }
-
-            100% {
-                transform: scale(1) rotate(0deg);
-                opacity: 1;
-            }
+            0% { transform: scale(0.3) rotate(-25deg); opacity: 0; }
+            70% { transform: scale(1.08) rotate(3deg); opacity: 0.9; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
         }
 
         @keyframes cardFadeOut {
-            0% {
-                transform: scale(1) rotate(0deg);
-                opacity: 1;
-            }
-
-            100% {
-                transform: scale(0.9);
-                opacity: 0;
-            }
+            0% { transform: scale(1) rotate(0deg); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0; }
         }
 
         .card-title {
@@ -189,24 +165,33 @@
         }
 
         .process-token {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
             background: #e0f2fe;
             color: #0369a1;
-            padding: 8px 16px;
+            padding: 8px 20px;
             border-radius: 20px;
             font-weight: bold;
-            font-size: 18px;
+            font-size: 20px;
             border: 2px solid #bae6fd;
-            margin-bottom: 12px;
+            margin-bottom: 15px;
             cursor: grab;
             user-select: none;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
             transition: transform 0.2s;
         }
 
         .process-token:active {
             cursor: grabbing;
             transform: scale(0.95);
+        }
+
+        .process-icon-img {
+            width: 28px;
+            height: 28px;
+            object-fit: contain;
+            pointer-events: none;
         }
 
         .scenario-text {
@@ -226,7 +211,7 @@
             background: white;
             border-radius: 16px;
             padding: 40px 20px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
             position: relative;
             min-height: 480px;
         }
@@ -260,42 +245,25 @@
             opacity: 0.8;
         }
 
-        .state-ready {
-            background-color: #e8f1f5;
-            border-color: #2b6782;
-            color: #184357;
-            left: 50px;
-            top: 50px;
-        }
-
-        .state-running {
-            background-color: #e8f1f5;
-            border-color: #2b6782;
-            color: #184357;
-            left: 440px;
-            top: 50px;
-        }
-
-        .state-blocked {
-            background-color: #e8f1f5;
-            border-color: #2b6782;
-            color: #184357;
-            left: 443px;
-            top: 300px;
-        }
-
-        .state-deadlocked {
-            background-color: #fde8e4;
-            border-color: #c94a29;
-            color: #80220a;
-            left: 830px;
-            top: 50px;
-        }
+        .state-ready { background-color: #e8f1f5; border-color: #2b6782; color: #184357; left: 50px; top: 50px; }
+        .state-running { background-color: #e8f1f5; border-color: #2b6782; color: #184357; left: 440px; top: 50px; }
+        .state-blocked { background-color: #e8f1f5; border-color: #2b6782; color: #184357; left: 443px; top: 300px; }
+        .state-deadlocked { background-color: #fde8e4; border-color: #c94a29; color: #80220a; left: 830px; top: 50px; }
 
         .state-box.drag-over {
             transform: scale(1.05);
             box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
             border-style: dashed;
+        }
+
+        .placed-zone {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            justify-content: center;
+            margin-top: 4px;
+            max-height: 40px;
+            overflow: hidden;
         }
 
         /* SVG Connectors */
@@ -321,23 +289,26 @@
 
         /* Placed indicators */
         .placed-token {
-            font-size: 12px;
+            font-size: 11px;
             background: #2563eb;
             color: white;
-            padding: 2px 8px;
+            padding: 1px 6px;
             border-radius: 10px;
-            margin-top: 5px;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
             animation: popIn 0.3s ease;
         }
 
-        @keyframes popIn {
-            0% {
-                transform: scale(0);
-            }
+        .placed-token img {
+            width: 14px;
+            height: 14px;
+            object-fit: contain;
+        }
 
-            100% {
-                transform: scale(1);
-            }
+        @keyframes popIn {
+            0% { transform: scale(0); }
+            100% { transform: scale(1); }
         }
 
         /* Modals & Alerts */
@@ -348,7 +319,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: rgba(0, 0, 0, 0.6);
+            background: rgba(0,0,0,0.6);
             z-index: 100;
             justify-content: center;
             align-items: center;
@@ -361,21 +332,12 @@
             text-align: center;
             max-width: 450px;
             width: 90%;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
             position: relative;
         }
 
-        .modal-content h2 {
-            margin-bottom: 15px;
-            color: #1a4f76;
-        }
-
-        .modal-content p {
-            font-size: 16px;
-            margin-bottom: 25px;
-            color: #555;
-            line-height: 1.5;
-        }
+        .modal-content h2 { margin-bottom: 15px; color: #1a4f76; }
+        .modal-content p { font-size: 16px; margin-bottom: 25px; color: #555; line-height: 1.5; }
 
         .alert-correct {
             display: none;
@@ -386,7 +348,7 @@
             border: 2px solid #c3e6cb;
             padding: 20px 40px;
             border-radius: 16px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
             z-index: 150;
             text-align: center;
             font-size: 18px;
@@ -401,25 +363,13 @@
         }
 
         @keyframes alertPop {
-            0% {
-                transform: scale(0.5);
-                opacity: 0;
-            }
-
-            100% {
-                transform: scale(1);
-                opacity: 1;
-            }
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
 
         @keyframes celebrate {
-            0% {
-                transform: scale(1) rotate(0deg);
-            }
-
-            100% {
-                transform: scale(1.3) rotate(15deg);
-            }
+            0% { transform: scale(1) rotate(0deg); }
+            100% { transform: scale(1.3) rotate(15deg); }
         }
 
         /* Broken Heart Overlay Animation */
@@ -440,80 +390,30 @@
             animation: heartBreakEffect 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
         }
 
-        /* Triple Heart Break Animation for Timeout */
         .triple-break-animation {
             display: block;
             animation: tripleHeartBreak 3.6s linear forwards;
         }
 
         @keyframes heartBreakEffect {
-            0% {
-                transform: translate(-50%, -50%) scale(0.3);
-                opacity: 0;
-            }
-
-            30% {
-                transform: translate(-50%, -50%) scale(1.2);
-                opacity: 1;
-            }
-
-            50% {
-                transform: translate(-50%, -50%) scale(1);
-                opacity: 1;
-            }
-
-            100% {
-                transform: translate(-50%, -120%) scale(0.8);
-                opacity: 0;
-            }
+            0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+            30% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -120%) scale(0.8); opacity: 0; }
         }
 
         @keyframes tripleHeartBreak {
-            0% {
-                transform: translate(-50%, -50%) scale(0.3);
-                opacity: 0;
-                content: "💔";
-            }
-
-            10% {
-                transform: translate(-50%, -50%) scale(1.2);
-                opacity: 1;
-            }
-
-            25% {
-                transform: translate(-50%, -100%) scale(0.8);
-                opacity: 0;
-            }
-
-            33% {
-                transform: translate(-50%, -50%) scale(0.3);
-                opacity: 0;
-            }
-
-            43% {
-                transform: translate(-50%, -50%) scale(1.2);
-                opacity: 1;
-            }
-
-            60% {
-                transform: translate(-50%, -100%) scale(0.8);
-                opacity: 0;
-            }
-
-            66% {
-                transform: translate(-50%, -50%) scale(0.3);
-                opacity: 0;
-            }
-
-            76% {
-                transform: translate(-50%, -50%) scale(1.2);
-                opacity: 1;
-            }
-
-            100% {
-                transform: translate(-50%, -100%) scale(0.8);
-                opacity: 0;
-            }
+            0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+            10% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            25% { transform: translate(-50%, -100%) scale(0.8); opacity: 0; }
+            
+            33% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+            43% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            60% { transform: translate(-50%, -100%) scale(0.8); opacity: 0; }
+            
+            66% { transform: translate(-50%, -50%) scale(0.3); opacity: 0; }
+            76% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
+            100% { transform: translate(-50%, -100%) scale(0.8); opacity: 0; }
         }
 
         .btn-restart {
@@ -529,9 +429,7 @@
             margin-top: 15px;
         }
 
-        .btn-restart:hover {
-            background: #2b6782;
-        }
+        .btn-restart:hover { background: #2b6782; }
 
         @media (max-width: 1120px) {
             body::before {
@@ -548,24 +446,19 @@
         }
     </style>
 </head>
-
 <body>
 
     <header>
         <h1>🎮 เกมกระดานวิเคราะห์สถานะโปรเซส (Process State Board Game)</h1>
-        <p>ให้นักเรียนวิเคราะห์สถานการณ์ของการ์ดโจทย์ แล้วลากตัวโปรเซสไปวางในกล่องสถานะที่ถูกต้องตามแผนภาพภายในเวลา 10
-            นาที</p>
+        <p>ให้นักเรียนวิเคราะห์สถานการณ์ของการ์ดโจทย์ แล้วลากตัวโปรเซสพร้อมโลโก้ไปวางในกล่องสถานะให้ถูกต้องภายในเวลา 10 นาที</p>
     </header>
 
     <div class="game-status-bar">
         <div class="timer-display" id="game-timer">⏳ เวลาคงเหลือ: 10:00</div>
-
+        
         <div class="scoreboard">
             <div class="score-item">คะแนน: <span id="score" class="score-val">0</span> / 10</div>
-            <div class="score-item">พลังชีวิต: <div id="lives" class="lives-val"><span class="heart-icon"
-                        id="h1">❤️</span><span class="heart-icon" id="h2">❤️</span><span class="heart-icon"
-                        id="h3">❤️</span></div>
-            </div>
+            <div class="score-item">พลังชีวิต: <div id="lives" class="lives-val"><span class="heart-icon" id="h1">❤️</span><span class="heart-icon" id="h2">❤️</span><span class="heart-icon" id="h3">❤️</span></div></div>
             <div class="score-item">ความคืบหน้า: <span id="progress" class="progress-val">1 / 10</span></div>
         </div>
     </div>
@@ -574,7 +467,10 @@
         <!-- Event Card Section -->
         <div class="card-section" id="card-section">
             <div class="card-title">การ์ดโจทย์ปัจจุบัน</div>
-            <div class="process-token" id="process-token" draggable="true">กำลังโหลด...</div>
+            <div class="process-token" id="process-token" draggable="true">
+                <img src="" alt="" class="process-icon-img" id="token-icon">
+                <span id="token-text">กำลังโหลด...</span>
+            </div>
             <div class="scenario-text" id="scenario-text">กำลังโหลดสถานการณ์จำลอง...</div>
         </div>
 
@@ -582,29 +478,21 @@
         <div class="diagram-board">
             <svg class="svg-lines">
                 <defs>
-                    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6"
-                        orient="auto-start-reverse">
+                    <marker id="arrow-blue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                         <path d="M 0 1 L 10 5 L 0 9 z" fill="#2b6782" />
                     </marker>
-                    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6"
-                        orient="auto-start-reverse">
+                    <marker id="arrow-dashed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                         <path d="M 0 1 L 10 5 L 0 9 z" fill="#3b82f6" />
                     </marker>
-                    <marker id="arrow-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6"
-                        orient="auto-start-reverse">
+                    <marker id="arrow-orange" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
                         <path d="M 0 1 L 10 5 L 0 9 z" fill="#c94a29" />
                     </marker>
                 </defs>
-                <path d="M 270 75 L 430 75" stroke="#2b6782" stroke-width="3" fill="none"
-                    marker-end="url(#arrow-blue)" />
-                <path d="M 440 130 L 280 130" stroke="#2b6782" stroke-width="2.5" stroke-dasharray="6,6" fill="none"
-                    marker-end="url(#arrow-blue)" />
-                <path d="M 550 160 L 550 290" stroke="#2b6782" stroke-width="3" fill="none"
-                    marker-end="url(#arrow-blue)" />
-                <path d="M 443 355 L 160 355 L 160 170" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6,6"
-                    fill="none" marker-end="url(#arrow-dashed)" />
-                <path d="M 660 105 L 820 105" stroke="#c94a29" stroke-width="2.5" stroke-dasharray="6,6" fill="none"
-                    marker-end="url(#arrow-orange)" />
+                <path d="M 270 75 L 430 75" stroke="#2b6782" stroke-width="3" fill="none" marker-end="url(#arrow-blue)" />
+                <path d="M 440 130 L 280 130" stroke="#2b6782" stroke-width="2.5" stroke-dasharray="6,6" fill="none" marker-end="url(#arrow-blue)" />
+                <path d="M 550 160 L 550 290" stroke="#2b6782" stroke-width="3" fill="none" marker-end="url(#arrow-blue)" />
+                <path d="M 443 355 L 160 355 L 160 170" stroke="#3b82f6" stroke-width="2.5" stroke-dasharray="6,6" fill="none" marker-end="url(#arrow-dashed)" />
+                <path d="M 660 105 L 820 105" stroke="#c94a29" stroke-width="2.5" stroke-dasharray="6,6" fill="none" marker-end="url(#arrow-orange)" />
             </svg>
 
             <div class="line-label" style="left: 295px; top: 50px;">เข้าใช้งาน CPU</div>
@@ -657,9 +545,18 @@
     </div>
 
     <script>
+        // Data Pools with High-quality Vector/Icon URLs
         const processPool = [
-            "Google Chrome", "Microsoft Word", "LINE Desktop", "YouTube", "Photoshop",
-            "Spotify", "Discord", "Valorant", "Windows Update", "Excel"
+            { name: "Google Chrome", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" },
+            { name: "Microsoft Word", icon: "https://img.icons8.com/color/48/microsoft-word-2019.png" },
+            { name: "LINE Desktop", icon: "https://img.icons8.com/color/48/line-me.png" },
+            { name: "YouTube", icon: "https://img.icons8.com/color/48/youtube-play.png" },
+            { name: "Photoshop", icon: "https://img.icons8.com/color/48/adobe-photoshop.png" },
+            { name: "Spotify", icon: "https://img.icons8.com/color/48/spotify--v1.png" },
+            { name: "Discord", icon: "https://img.icons8.com/color/48/discord-new-logo.png" },
+            { name: "Valorant", icon: "https://img.icons8.com/color/48/valorant.png" },
+            { name: "Windows Update", icon: "https://img.icons8.com/color/48/windows-11.png" },
+            { name: "Excel", icon: "https://img.icons8.com/color/48/microsoft-excel-2019.png" }
         ];
 
         const scenarioPool = {
@@ -687,13 +584,14 @@
         let totalQuestions = 10;
         let currentAnswer = "";
         let usedProcesses = [];
-
-        // Timer Variables
+        
         let timerInterval = null;
-        let timeRemaining = 300; // 10 minutes in seconds
+        let timeRemaining = 600; 
 
         const cardSection = document.getElementById("card-section");
         const tokenEl = document.getElementById("process-token");
+        const tokenIcon = document.getElementById("token-icon");
+        const tokenText = document.getElementById("token-text");
         const scenarioEl = document.getElementById("scenario-text");
         const scoreEl = document.getElementById("score");
         const progressEl = document.getElementById("progress");
@@ -704,6 +602,8 @@
         const correctPopup = document.getElementById("correct-popup");
         const brokenHeartScreen = document.getElementById("broken-heart-screen");
         const timerDisplay = document.getElementById("game-timer");
+
+        let currentProcessObj = null;
 
         tokenEl.addEventListener("dragstart", (e) => {
             e.dataTransfer.setData("text/plain", currentAnswer);
@@ -728,7 +628,7 @@
                 e.preventDefault();
                 box.classList.remove("drag-over");
                 const targetState = box.getAttribute("data-state");
-
+                
                 checkAnswer(targetState, box);
             });
         });
@@ -737,14 +637,12 @@
             clearInterval(timerInterval);
             timerInterval = setInterval(() => {
                 timeRemaining--;
-
+                
                 let minutes = Math.floor(timeRemaining / 60);
                 let seconds = timeRemaining % 60;
-
-                // Format display text
+                
                 timerDisplay.textContent = `⏳ เวลาคงเหลือ: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
-
-                // Visual warning under 1 minute
+                
                 if (timeRemaining <= 60) {
                     timerDisplay.classList.add("timer-warn");
                 } else {
@@ -759,19 +657,16 @@
         }
 
         function triggerTimeoutLose() {
-            // Drop all hearts immediately in UI
-            for (let i = 1; i <= 3; i++) {
+            for(let i=1; i<=3; i++) {
                 const h = document.getElementById(`h${i}`);
-                if (h) h.textContent = "🖤";
+                if(h) h.textContent = "🖤";
             }
             lives = 0;
 
-            // Trigger the requested Triple Broken Heart animation on screen
             brokenHeartScreen.classList.remove("break-animation", "triple-break-animation");
-            void brokenHeartScreen.offsetWidth; // Reflow
+            void brokenHeartScreen.offsetWidth; 
             brokenHeartScreen.classList.add("triple-break-animation");
 
-            // Open the Game Over popup screen after the animation completes
             setTimeout(() => {
                 endGame("timeout");
             }, 3600);
@@ -785,26 +680,28 @@
 
             progressEl.textContent = `${currentRound} / ${totalQuestions}`;
 
-            let availableProcesses = processPool.filter(p => !usedProcesses.includes(p));
+            let availableProcesses = processPool.filter(p => !usedProcesses.includes(p.name));
             if (availableProcesses.length === 0) {
                 usedProcesses = [];
                 availableProcesses = processPool;
             }
-            const randomProcess = availableProcesses[Math.floor(Math.random() * availableProcesses.length)];
-            usedProcesses.push(randomProcess);
+            currentProcessObj = availableProcesses[Math.floor(Math.random() * availableProcesses.length)];
+            usedProcesses.push(currentProcessObj.name);
 
             const states = ["ready", "running", "blocked", "deadlocked"];
             currentAnswer = states[Math.floor(Math.random() * states.length)];
 
             const scenarios = scenarioPool[currentAnswer];
             const baseScenario = scenarios[Math.floor(Math.random() * scenarios.length)];
-            const finalScenario = baseScenario.replace("โปรเซส", randomProcess);
+            const finalScenario = baseScenario.replace("โปรเซส", currentProcessObj.name);
 
             cardSection.classList.remove("card-enter", "card-exit");
-            void cardSection.offsetWidth;
+            void cardSection.offsetWidth; 
             cardSection.classList.add("card-enter");
 
-            tokenEl.textContent = randomProcess;
+            tokenIcon.src = currentProcessObj.icon;
+            tokenIcon.alt = currentProcessObj.name;
+            tokenText.textContent = currentProcessObj.name;
             scenarioEl.textContent = finalScenario;
         }
 
@@ -820,21 +717,26 @@
                     correctPopup.style.display = "block";
                     setTimeout(() => { correctPopup.style.display = "none"; }, 1400);
 
+                    // Add small mini icon tag inside the state box
+                    const placedIndicator = document.createElement("div");
+                    placedIndicator.className = "placed-token";
+                    placedIndicator.innerHTML = `<img src="${currentProcessObj.icon}"> <span>${currentProcessObj.name}</span>`;
+                    targetBox.querySelector(".placed-zone").appendChild(placedIndicator);
+
                     targetBox.style.backgroundColor = "#d4edda";
                     setTimeout(() => { targetBox.style.backgroundColor = ""; }, 2000);
 
                 } else {
                     lives--;
-
+                    
                     const heartToBreak = document.getElementById(`h${lives + 1}`);
                     if (heartToBreak) {
                         heartToBreak.style.transform = "scale(0)";
                         setTimeout(() => { heartToBreak.textContent = "🖤"; heartToBreak.style.transform = "scale(1)"; }, 400);
                     }
 
-                    // Standard single broken heart animation for wrong answer
                     brokenHeartScreen.classList.remove("break-animation", "triple-break-animation");
-                    void brokenHeartScreen.offsetWidth;
+                    void brokenHeartScreen.offsetWidth; 
                     brokenHeartScreen.classList.add("break-animation");
                     setTimeout(() => { brokenHeartScreen.classList.remove("break-animation"); }, 1200);
 
@@ -863,7 +765,7 @@
                     if (score >= 9) evaluation = "ระดับความเข้าใจ: ดีเยี่ยม (Expert)";
                     else if (score >= 7) evaluation = "ระดับความเข้าใจ: ดี (Good)";
                     else evaluation = "ระดับความเข้าใจ: พอใช้ (Fair)";
-
+                    
                     modalBody.innerHTML = `ยินดีด้วย เล่นครบ 10 โปรเซสแล้ว!<br>คะแนนที่ทำได้: <b>${score} / 10</b> คะแนน<br><b>${evaluation}</b>`;
                 }
             }, reason === "timeout" ? 100 : 600);
@@ -874,16 +776,18 @@
             score = 0;
             lives = 3;
             usedProcesses = [];
-            timeRemaining = 600; // Reset back to 10 minutes
+            timeRemaining = 600; 
             scoreEl.textContent = score;
             timerDisplay.classList.remove("timer-warn");
             timerDisplay.textContent = "⏳ เวลาคงเหลือ: 10:00";
+            
+            document.querySelectorAll(".placed-zone").forEach(z => z.innerHTML = "");
 
-            for (let i = 1; i <= 3; i++) {
+            for(let i=1; i<=3; i++) {
                 const h = document.getElementById(`h${i}`);
-                if (h) h.textContent = "❤️";
+                if(h) h.textContent = "❤️";
             }
-
+            
             modal.style.display = "none";
             startTimer();
             nextQuestion();
@@ -895,5 +799,4 @@
         };
     </script>
 </body>
-
 </html>
