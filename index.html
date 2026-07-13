@@ -768,7 +768,7 @@
                     
                     modalBody.innerHTML = `ยินดีด้วย เล่นครบ 10 โปรเซสแล้ว!<br>คะแนนที่ทำได้: <b>${score} / 10</b> คะแนน<br><b>${evaluation}</b>`;
                 }
-            }, reason === "timeout" ? 100 : 600);
+            }, reason === "timeout" ? 100 : 300);
         }
 
         function resetGame() {
@@ -776,10 +776,10 @@
             score = 0;
             lives = 3;
             usedProcesses = [];
-            timeRemaining = 600; 
+            timeRemaining = 300; 
             scoreEl.textContent = score;
             timerDisplay.classList.remove("timer-warn");
-            timerDisplay.textContent = "⏳ เวลาคงเหลือ: 10:00";
+            timerDisplay.textContent = "⏳ เวลาคงเหลือ: 05:00";
             
             document.querySelectorAll(".placed-zone").forEach(z => z.innerHTML = "");
 
